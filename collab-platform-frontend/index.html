@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Plataforma de Inovação Colaborativa</title>
+  <meta name="description" content="Organize hackathons, forma equipes e avalie projetos com IA. MVP estático pronto para Netlify." />
+  <link rel="icon" href="./assets/logo.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="wrap header-row">
+      <div class="brand">
+        <img src="./assets/logo.svg" alt="Logo" class="brand-icon"/>
+        <h1>Plataforma de Inovação Colaborativa</h1>
+      </div>
+      <nav class="top-actions">
+        <button class="btn ghost" id="btnExportJSON" title="Exportar dados como JSON">Exportar JSON</button>
+        <button class="btn ghost" id="btnPrint" title="Imprimir ou salvar PDF">Imprimir</button>
+        <button class="btn primary" id="btnSeed">Popular com Demo</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="layout" role="main">
+    <aside class="side" aria-label="Navegação">
+      <h3>Navegação</h3>
+      <nav class="nav" id="nav"></nav>
+      <div class="hr"></div>
+      <h3>Dicas</h3>
+      <p class="help">
+        Este MVP é estático e salva no localStorage. Ideal para validação rápida. 
+        Os blocos de IA usam heurísticas e mostram onde integrar uma API real.
+      </p>
+    </aside>
+
+    <section class="content" id="content"></section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Dialogs -->
+  <dialog id="dlgParticipant">
+    <header><strong>Novo Colaborador</strong></header>
+    <main>
+      <div class="grid cols-2">
+        <p><label>Nome<input id="pName" placeholder="Ex: Ana Souza" /></label></p>
+        <p><label>Área Principal<select id="pRole"></select></label></p>
+      </div>
+      <p><label>Bio<textarea id="pBio" placeholder="Conte sua experiência, cursos, interesses..."></textarea></label></p>
+      <p><label>Skills (vírgulas)<input id="pSkills" placeholder="React, Figma, Finanças, Python" /></label></p>
+      <p class="help">Dica de IA: use Sugerir skills para extrair competências a partir da bio.</p>
+      <div class="row">
+        <button class="btn" id="btnSuggestSkills">Sugerir skills</button>
+        <span id="pSug" class="help"></span>
+      </div>
+    </main>
+    <footer>
+      <button class="btn ghost" data-close="dlgParticipant">Cancelar</button>
+      <button class="btn success" id="btnSaveParticipant">Salvar</button>
+    </footer>
+  </dialog>
+
+  <dialog id="dlgTeam">
+    <header><strong>Nova Equipe</strong></header>
+    <main>
+      <p><label>Nome da Equipe<input id="tName" placeholder="Ex: ByteBuddies" /></label></p>
+      <p><label>Descrição<textarea id="tDesc" placeholder="Objetivo e foco da equipe"></textarea></label></p>
+      <div class="grid cols-2">
+        <div>
+          <h4>Membros disponíveis</h4>
+          <div id="tPool" class="card pool"></div>
+        </div>
+        <div>
+          <h4>Funções desejadas</h4>
+          <div id="tRoles" class="row wrap"></div>
+          <div class="hr"></div>
+          <button class="btn" id="btnSuggestMembers">Sugerir membros IA</button>
+          <div id="tSug" class="help mt-1"></div>
+        </div>
+      </div>
+    </main>
+    <footer>
+      <button class="btn ghost" data-close="dlgTeam">Cancelar</button>
+      <button class="btn success" id="btnSaveTeam">Criar equipe</button>
+    </footer>
+  </dialog>
+
+  <dialog id="dlgProposal">
+    <header><strong>Novo Projeto ou Proposta</strong></header>
+    <main>
+      <div class="grid cols-2">
+        <p><label>Título<input id="prTitle" placeholder="Ex: AgroChain IoT" /></label></p>
+        <p><label>Status<select id="prStatus"></select></label></p>
+      </div>
+      <p><label>Resumo<textarea id="prSummary" placeholder="Problema, solução, público, diferenciais"></textarea></label></p>
+      <p><label>Habilidades necessárias (vírgulas)<input id="prNeeds" placeholder="IoT, UX, Go, Mercado Financeiro" /></label></p>
+      <div class="row">
+        <button class="btn" id="btnAIReview">Gerar feedback IA</button>
+        <span id="prFB" class="help"></span>
+      </div>
+    </main>
+    <footer>
+      <button class="btn ghost" data-close="dlgProposal">Cancelar</button>
+      <button class="btn success" id="btnSaveProposal">Salvar</button>
+    </footer>
+  </dialog>
+
+  <script src="./app.js"></script>
+</body>
+</html>
